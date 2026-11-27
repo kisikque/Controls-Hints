@@ -1,0 +1,12 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.neoforged.net/releases' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies { classpath 'net.neoforged.gradle:userdev:7.1.4' }
+}
+apply plugin: net.neoforged.gradle.userdev.UserDevPlugin
+repositories { maven { url = 'https://maven.neoforged.net/releases' } }
+dependencies { implementation 'net.neoforged:neoforge:21.1.266' }
+runs { client { modSource project.sourceSets.main } }

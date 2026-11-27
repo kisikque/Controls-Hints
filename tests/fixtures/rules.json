@@ -1,0 +1,27 @@
+[
+  {
+    "id": "test:invalid_rule",
+    "binding": "key.use",
+    "when": {
+      "item": "test:missing"
+    }
+  },
+  {
+    "id": "test:missing_binding",
+    "binding": "key.test.not_registered",
+    "when": {
+      "item": "minecraft:shield"
+    }
+  },
+  {
+    "id": "test:shield_rule",
+    "binding": "key.pickItem",
+    "title": "Shield JSON rule",
+    "description": "Test rule for a held shield.",
+    "when": {
+      "item": "minecraft:shield",
+      "slot": "hand"
+    },
+    "icon": "minecraft:shield"
+  }
+]

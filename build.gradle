@@ -1,0 +1,30 @@
+plugins { id 'java' }
+
+group = 'dev.controlsandhints'
+version = '0.1.0'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+
+if (providers.gradleProperty('launcherInstall').present) {
+    // Offline compilation against the exact patched client used by the launcher.
+    def install = file(providers.gradleProperty('launcherInstall').get())
+    def versions = ['1.21.1', 'neoforge-21.1.266']
+    def artifacts = [:]
+    versions.each { id ->
+        def metadata = new groovy.json.JsonSlurper().parse(new File(install, "versions/${id}/${id}.json"))
+        metadata.libraries.each { entry ->
+            if (entry.downloads?.artifact) {
+                def name = entry.name.split(':')
+                artifacts[[name[0], name[1], name.length > 3 ? name[3] : '']] =
+                    new File(install, "libraries/${entry.downloads.artifact.path}")
+            }
+        }
+    }
+    dependencies {
+        compileOnly files(artifacts.values().findAll { it.isFile() })
+        compileOnly files(['net/neoforged/neoforge/21.1.266/neoforge-21.1.266-client.jar', 'net/neoforged/neoforge/21.1.266/neoforge-21.1.266-universal.jar', 'net/minecraft/client/1.21.1-20240808.144430/client-1.21.1-20240808.144430-srg.jar'].collect { new File(install, 'libraries/' + it) })
+    }
+} else {
+    apply from: 'neoforge.gradle'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
