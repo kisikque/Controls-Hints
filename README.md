@@ -1,10 +1,10 @@
-# Controls & Hints 0.1.0
+# Controls & Hints 0.1.1
 
 Клиентский мод для Minecraft 1.21.1, NeoForge 21.1.x и Java 21. Исходный проект независим от Winter. В релизный профиль мод можно добавить обычным JAR.
 
 ## Установка
 
-1. Поместите `controlsandhints-0.1.0.jar` в папку `mods` клиентского профиля.
+1. Поместите `controlsandhints-0.1.1.jar` в папку `mods` клиентского профиля.
 2. Запустите Minecraft с NeoForge. При первом входе в мир появится окно Controls & Hints.
 3. Нажмите «Начать приключение», чтобы сохранить выбор и закрыть окно.
 
@@ -30,4 +30,4 @@
 .\gradlew.bat build --offline "-PlauncherInstall=C:/CurseForge/Install"
 ```
 
-Результат сборки находится в `build/libs/controlsandhints-0.1.0.jar`. Файл [config/controlsandhints.json](config/controlsandhints.json) показывает значения по умолчанию. Игра создаёт свой экземпляр конфигурации при первом сохранении настроек.
+Результат сборки находится в `build/libs/controlsandhints-0.1.1.jar`. Файл [config/controlsandhints.json](config/controlsandhints.json) показывает значения по умолчанию. Игра создаёт свой экземпляр конфигурации при первом сохранении настроек.

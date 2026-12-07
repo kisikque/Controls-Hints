@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="controlsandhints"
-version="0.1.0"
+version="0.1.1"
 displayName="Controls & Hints"
 description="Contextual controls and a searchable keybinding guide."
 displayTest="IGNORE_ALL_VERSION"

@@ -72,15 +72,43 @@ final class HintRenderer {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(scale, scale, 1);
-        if (cfg.panel) {
-            g.fill(0, 0, w, h, tint(0x101013, (float) (cfg.opacity * alpha)));
-            g.renderOutline(0, 0, w, h, tint(0x757578, (float) (cfg.opacity * alpha)));
-        }
+        if (cfg.panel && cfg.opacity > 0) drawPanel(g, w, h, (float) (cfg.opacity * alpha));
         if (alpha >= 0.025f) {
             for (int i = 0; i < count; i++) drawRow(g, font, rows.get(i), cfg, w, 3 + i * rowHeight);
         }
         g.pose().popPose();
         g.disableScissor();
+    }
+
+    private static void drawPanel(GuiGraphics g, int w, int h, float opacity) {
+        // Cut the outside corners by one pixel to keep the silhouette crisp at Minecraft GUI scales.
+        int rim = tint(0x777777, opacity);
+        int shadow = tint(0x0F0F0F, opacity);
+        g.fill(1, 0, w - 1, 1, rim);
+        g.fill(0, 1, 1, h - 1, rim);
+        g.fill(w - 1, 1, w, h - 1, shadow);
+        g.fill(1, h - 1, w - 1, h, shadow);
+
+        g.fillGradient(1, 1, w - 1, h - 1, tint(0x292929, opacity), tint(0x151515, opacity));
+        int innerLight = tint(0xA0A0A0, opacity * 0.28f);
+        int innerShade = tint(0x080808, opacity * 0.50f);
+        g.fill(2, 1, w - 2, 2, innerLight);
+        g.fill(1, 2, 2, h - 2, innerLight);
+        g.fill(w - 2, 2, w - 1, h - 2, innerShade);
+        g.fill(2, h - 2, w - 2, h - 1, innerShade);
+
+        int corner = tint(0xB0B0B0, opacity);
+        drawCorner(g, 1, 1, 1, 1, corner);
+        drawCorner(g, w - 2, 1, -1, 1, corner);
+        drawCorner(g, 1, h - 2, 1, -1, corner);
+        drawCorner(g, w - 2, h - 2, -1, -1, corner);
+    }
+
+    private static void drawCorner(GuiGraphics g, int x, int y, int dx, int dy, int color) {
+        int endX = x + 3 * dx;
+        int endY = y + 3 * dy;
+        g.fill(Math.min(x, endX), y, Math.max(x, endX) + 1, y + 1, color);
+        g.fill(x, Math.min(y + dy, endY), x + 1, Math.max(y + dy, endY) + 1, color);
     }
 
     private void drawRow(GuiGraphics g, Font font, HintManager.Row row, Settings cfg, int w, int y) {

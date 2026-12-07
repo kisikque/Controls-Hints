@@ -18,8 +18,11 @@ def main():
     instance = test / "instance"
     mods = instance / "mods"
     mods.mkdir(parents=True, exist_ok=True)
-    jar = PROJECT / "build" / "libs" / "controlsandhints-0.1.0.jar"
+    jar = PROJECT / "build" / "libs" / "controlsandhints-0.1.1.jar"
     shutil.copy2(jar, mods / jar.name)
+    for previous in mods.glob("controlsandhints-[0-9]*.jar"):
+        if previous.name != jar.name:
+            previous.unlink()
     source = PROJECT.parent / ".runtime-test" / "instance"
     if args.profile == "winter" and not (instance / ".winter-ready").exists():
         for folder in ("mods", "config", "defaultconfigs", "kubejs", "resourcepacks", "easy_npc", "fancymenu_data", "saves"):
